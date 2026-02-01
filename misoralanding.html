@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISORA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink-light: #ffd4e5;
+            --pink-mid: #ffb3d4;
+            --pink-dark: #ff91c7;
+            --purple: #b47bc8;
+            --cream: #fff5f5;
+            --navy: #2d2654;
+            --teal: #4ecdc4;
+            --yellow: #ffe66d;
+            --coral: #ff6b6b;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-image: url('images/bgs.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .canvas {
+            position: relative;
+            width: 100%;
+            height: 80vh; /* Gives space for floating items */
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .project-item {
+            position: absolute;
+            transition: transform 0.3s ease;
+        }
+
+        .project-item img {
+            width: 300px; /* Adjust size to match your vibe */
+            height: 300px;
+            object-fit: cover;
+        }
+
+        /* Position each item specifically */
+        .center { z-index: 5; }
+        .center img { width: 500px; height: 500px; } /* Main hub is bigger */
+
+        .pos-1 { top: 20%; left: 20%; }
+        .pos-2 { top: 5%; left: 40%; }
+        .pos-3 { top: 20%; right: 20%; }
+        .pos-4 { bottom: 20%; left: 20%; }
+        .pos-5 { bottom: 5%; left: 40%; }
+        .pos-6 { bottom: 20%; right: 20%; }
+
+        /* Add a hover "float" effect */
+        .project-item:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .footer-btn {
+            background: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--navy);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            background: var(--pink-dark);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 48px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer {
+                flex-wrap: wrap;
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+        <div class="canvas">
+            <div class="project-item center">
+                <img src="images/misoras.png" alt="Center Hub">
+            </div>
+            
+            <div class="project-item pos-1"><img src="images/section.gif" alt="1"></div>
+            <div class="project-item pos-2"><img src="images/section.gif" alt="2"></div>
+            <div class="project-item pos-3"><img src="images/section.gif" alt="3"></div>
+            <div class="project-item pos-4"><img src="images/section.gif" alt="4"></div>
+            <div class="project-item pos-5"><img src="images/section.gif" alt="5"></div>
+            <div class="project-item pos-6"><img src="images/section.gif" alt="6"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <button class="footer-btn">
+            <img src="images/section.gif" alt="Discord" style="width: 24px; height: 24px; margin-right: 8px;">
+            Discord
+        </button>
+        
+        <button class="footer-btn">
+            <img src="images/section.gif" alt="Docs" style="width: 24px; height: 24px; margin-right: 8px;">
+            Docs
+        </button>
+
+        <button class="footer-btn">
+            <img src="images/section.gif" alt="Socials" style="width: 24px; height: 24px; margin-right: 8px;">
+            Socials
+        </button>
+
+        <button class="footer-btn">
+            <img src="images/section.gif" alt="Github" style="width: 24px; height: 24px; margin-right: 8px;">
+            Github
+        </button>
+    </footer>
+</body>
+</html>
